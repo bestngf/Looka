@@ -10,12 +10,14 @@ import { CONDITIONS, formatFcfa, formatNote, plural } from '../features/catalogu
 import { EmptyBox, ErrorBox } from '../features/catalogue/States';
 import PhotoCarousel from '../features/catalogue/PhotoCarousel';
 import AvailabilityBox from '../features/catalogue/AvailabilityBox';
+import RouteMap from '../components/RouteMap';
 
 export default function ListingDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { data, loading, error, reload } = useAsync(() => fetchListingFull(id), [id]);
   const [connecte, setConnecte] = useState(true);
+  const [showRoute, setShowRoute] = useState(false);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: d }) => setConnecte(Boolean(d?.session)));
@@ -98,6 +100,16 @@ export default function ListingDetailsPage() {
               <span className="cat-tag"><MapPin size={12} /> {l.city}</span>
             )}
           </div>
+          {l.latitude != null && l.longitude != null && (
+            <button type="button" className="cat-btn" style={{ marginTop: 12, minHeight: 44 }} onClick={() => setShowRoute((v) => !v)}>
+              {showRoute ? "Masquer l'itinéraire" : "Itinéraire jusqu'au logement"}
+            </button>
+          )}
+          {showRoute && l.latitude != null && l.longitude != null && (
+            <div style={{ marginTop: 12 }}>
+              <RouteMap destination={{ lat: Number(l.latitude), lng: Number(l.longitude) }} destLabel={l.title} />
+            </div>
+          )}
         </div>
 
         <section className="cat-facts">

@@ -9,3 +9,10 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "geolocation=(self)"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://routing.openstreetmap.de https://router.project-osrm.org; font-src 'self' data:; worker-src 'self' blob:"

@@ -2,7 +2,7 @@ import { supabase } from '../../lib/supabase';
 
 export const PAGE_SIZE = 10;
 const COLS =
-  'id, owner_id, category_id, title, description, item_condition, city, price_per_day, quantity_total, deposit_amount, delivery_available, status';
+  'id, owner_id, category_id, title, description, item_condition, city, price_per_day, quantity_total, deposit_amount, delivery_available, status, latitude, longitude';
 
 const clean = (s) => String(s || '').replace(/[%,()*\\]/g, ' ').trim();
 
